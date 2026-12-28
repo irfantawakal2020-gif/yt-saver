@@ -57,7 +57,8 @@ def download():
     folder = tempfile.mkdtemp(dir=TEMP_ROOT)
 
     options = {
-        "format": "bv*[vcodec^=avc1][height<=720]+ba[ext=m4a]/b[ext=mp4]/b",
+        "format": "bv*+ba/b",
+        "format_sort": ["res:1080", "vcodec:h264", "acodec:m4a"],
         "merge_output_format": "mp4",
         "outtmpl": os.path.join(folder, "%(title).50s-%(id)s.%(ext)s"),
         "noplaylist": True,
