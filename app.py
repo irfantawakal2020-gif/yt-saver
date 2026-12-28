@@ -12,7 +12,7 @@ ALLOWED_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
 
 PAGE = """
 <!doctype html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,14 +26,14 @@ PAGE = """
 </style>
 </head>
 <body>
-  <h2>ویڈیو سیور</h2>
+  <h2>Video Saver</h2>
   <form method="post" action="/download">
-    <input type="url" name="url" placeholder="Paste link here" required dir="ltr">
+    <input type="url" name="url" placeholder="Paste link here" required>
     <p><label><input type="checkbox" required>
-      یہ ویڈیو میری اپنی ہے یا مجھے اجازت ہے</label></p>
-    <button type="submit">ڈاؤن لوڈ</button>
+      I own this video or have permission</label></p>
+    <button type="submit">Download</button>
   </form>
-  <p>بٹن ایک بار دبائیں اور انتظار کریں۔ لمبی ویڈیو میں کئی منٹ لگ سکتے ہیں۔</p>
+  <p>Tap the button once and wait. Long videos may take several minutes.</p>
   <p class="error">{{ error }}</p>
 </body>
 </html>
@@ -49,7 +49,7 @@ def home():
 def download():
     url = request.form.get("url", "").strip()
     if urlparse(url).hostname not in ALLOWED_HOSTS:
-        return render_template_string(PAGE, error="صرف یوٹیوب کا لنک ڈالیں")
+        return render_template_string(PAGE, error="Please paste a YouTube link only")
 
     # delete old temporary files to save space
     shutil.rmtree(TEMP_ROOT, ignore_errors=True)
